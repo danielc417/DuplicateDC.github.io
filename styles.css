@@ -1,0 +1,72 @@
+/* Base layout */
+* { box-sizing: border-box; }
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+/* Color requirement: use more than just black/white */
+body {
+  /* Subtle diagonal gradient: two non-black/white colors */
+  background: linear-gradient(135deg, #3a7bd5 0%, #00d2ff 100%);
+  color: #0b1830;
+}
+
+/* Header with your name + title */
+.site-header {
+  padding: 1rem 1.25rem;
+  text-align: center;
+  color: #ffffff;
+}
+.site-header h1 {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.subtitle {
+  font-weight: 500;
+  opacity: 0.95;
+}
+
+/* Center the clock horizontally and vertically */
+.center-wrap {
+  min-height: calc(100vh - 72px); /* leave room for header */
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* horizontal center (in column layout) */
+  justify-content: center; /* vertical center */
+  gap: 1rem;
+  padding: 1rem;
+}
+
+/* Responsive clock sizing:
+   - Use the smaller of viewport width/height (vmin) so it centers & scales.
+   - Cap max size so it doesn’t get too huge on desktop.
+*/
+#clock {
+  width: min(80vmin, 480px);
+  height: min(80vmin, 480px);
+  display: block;
+  /* Soft shadow + clock face color shows another non-B/W color in the clock itself */
+  background: radial-gradient(circle at 50% 50%, #fffdf8 0%, #ffe9d2 90%);
+  border-radius: 50%;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.25), inset 0 0 10px rgba(0,0,0,0.15);
+}
+
+/* Reflection text */
+.reflection {
+  max-width: 60ch;
+  text-align: center;
+  color: #083a5c;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+}
+
+/* Small-screen tweaks */
+@media (max-width: 420px) {
+  .site-header { padding: 0.75rem 1rem; }
+  .reflection { font-size: 0.95rem; }
+}
